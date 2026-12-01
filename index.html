@@ -63,7 +63,7 @@ h2.big{font-size:clamp(36px,5.6vw,76px);line-height:1.02;font-weight:800;letter-
 .loader circle{fill:none;stroke:url(#lgg);stroke-width:2.5;stroke-linecap:round;stroke-dasharray:120 400}
 @keyframes lgin{from{opacity:0;transform:scale(.6) rotate(-12deg)}}
 /* progress + nav */
-.progress{position:fixed;top:0;left:0;height:2px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--blue),var(--cyan),var(--mint));z-index:150}
+
 .nav{position:fixed;top:16px;left:50%;transform:translateX(-50%);width:min(1200px,94vw);z-index:140;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:9px 9px 9px 16px;border-radius:99px;border:1px solid transparent;transition:background .5s,border-color .5s,top .5s,width .6s var(--ease)}
 .nav.s{background:rgba(6,9,32,.66);border-color:var(--line2);backdrop-filter:blur(20px) saturate(1.6);-webkit-backdrop-filter:blur(20px) saturate(1.6);top:10px;width:min(1040px,94vw);box-shadow:0 20px 50px -20px rgba(0,0,0,.6)}
 .brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:.16em;font-size:16px}
@@ -342,7 +342,6 @@ footer{position:relative;border-top:1px solid var(--line);padding:70px 0 0;backg
 </head>
 <body>
 <div class="loader" id="loader" aria-hidden="true"><div class="lg"><svg viewBox="0 0 128 128"><defs><linearGradient id="lgg"><stop offset="0" stop-color="#3B6BFF"/><stop offset="1" stop-color="#34D399"/></linearGradient></defs><circle cx="64" cy="64" r="60"/></svg><img data-k="logo" alt=""></div></div>
-<div class="progress" id="prog"></div>
 <div class="spot" id="spot"></div>
 
 <header class="nav" id="nav">
@@ -533,7 +532,7 @@ function hideLoader(){if(loader.classList.contains('done'))return;loader.classLi
 if(reduce)hideLoader();else{addEventListener('load',function(){setTimeout(hideLoader,500)});setTimeout(hideLoader,2600)}
 
 /* nav */
-var nav=$('#nav'),prog=$('#prog');
+var nav=$('#nav');
 $('#burger').onclick=function(){nav.classList.toggle('open')};
 $$('#nav a').forEach(function(a){a.addEventListener('click',function(){nav.classList.remove('open')})});
 
@@ -610,7 +609,7 @@ var tio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isInte
 
 /* scroll loop */
 var how=$('#how'),ticking=false;
-function onScroll(){var y=scrollY;nav.classList.toggle('s',y>30);var h=document.documentElement.scrollHeight-innerHeight;prog.style.transform='scaleX('+clamp(y/h,0,1)+')';
+function onScroll(){var y=scrollY;nav.classList.toggle('s',y>30);
  if(!reduce){fan.style.setProperty('--p',clamp(y/600,0,1).toFixed(3));sceneUpdate();galUpdate();var r=how.getBoundingClientRect();how.style.setProperty('--p',clamp((innerHeight*.85-r.top)/(innerHeight*.6),0,1))}else{how.style.setProperty('--p',1)}
  storyUpdate();ticking=false}
 addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(onScroll)}},{passive:true});addEventListener('resize',onScroll);onScroll();
